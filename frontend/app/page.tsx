@@ -1,8 +1,21 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/lib/auth-context';
 
 export default function Home() {
+  const router = useRouter();
+  const { isAuthenticated } = useAuth();
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.push('/dashboard');
+    } else {
+      router.push('/login');
+    }
+  }, [isAuthenticated, router]);
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600">
       <div className="text-center">
@@ -13,9 +26,10 @@ export default function Home() {
           Support Engineer Management Portal
         </h1>
         <p className="text-xl text-white/90">
-          Building your comprehensive management system...
+          Loading...
         </p>
       </div>
     </div>
   );
 }
+

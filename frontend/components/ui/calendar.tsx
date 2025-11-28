@@ -60,16 +60,17 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        IconLeft: ({ className, ...props }) => (
-          <ChevronLeft className={cn("size-4", className)} {...props} />
+        IconLeft: ({ ...props }: React.HTMLAttributes<SVGElement>) => (
+          <ChevronLeft className="size-4" {...props} />
         ),
-        IconRight: ({ className, ...props }) => (
-          <ChevronRight className={cn("size-4", className)} {...props} />
+        IconRight: ({ ...props }: React.HTMLAttributes<SVGElement>) => (
+          <ChevronRight className="size-4" {...props} />
         ),
-      }}
+      } as any}
       {...props}
     />
   );
 }
 
 export { Calendar };
+

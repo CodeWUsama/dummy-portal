@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/table';
 import { SignaturePad } from '@/components/signature-pad';
 import { attendanceStorage, usersStorage } from '@/lib/storage';
-import { AttendanceRecord, AttendanceFilters } from '@/lib/types';
+import { AttendanceRecord, AttendanceFilters as AttendanceFiltersType } from '@/lib/types';
 import {
   formatDate,
   formatTime,
@@ -59,7 +59,7 @@ function AttendanceContent() {
   const [showSignatureDialog, setShowSignatureDialog] = useState(false);
   const [signatureType, setSignatureType] = useState<'check_in' | 'check_out'>('check_in');
   const [todayAttendance, setTodayAttendance] = useState<AttendanceRecord | null>(null);
-  const [filters, setFilters] = useState<AttendanceFilters>({});
+  const [filters, setFilters] = useState<AttendanceFiltersType>({});
   const [showFilters, setShowFilters] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState<AttendanceRecord | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
@@ -421,8 +421,8 @@ function AttendanceFilters({
   filters,
   setFilters,
 }: {
-  filters: AttendanceFilters;
-  setFilters: (filters: AttendanceFilters) => void;
+  filters: AttendanceFiltersType;
+  setFilters: (filters: AttendanceFiltersType) => void;
 }) {
   const { isManager } = useAuth();
   const users = usersStorage.getAll().filter((u) => u.role === 'engineer');
@@ -483,3 +483,4 @@ function AttendanceFilters({
     </Card>
   );
 }
+
